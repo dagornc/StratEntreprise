@@ -1,0 +1,447 @@
+{
+  "name": "BREIZH_STRAT",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4f689afe-b03d-4b1d-9cca-43083d9cd8d5",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        368,
+        416
+      ],
+      "id": "2bcdb9ff-eac0-4ca0-ad38-2581d0bfe9ea",
+      "name": "Webhook",
+      "webhookId": "4f689afe-b03d-4b1d-9cca-43083d9cd8d5"
+    },
+    {
+      "parameters": {
+        "fromEmail": "contact@breizh.ai",
+        "toEmail": "={{ $('Webhook').first().json.body.email }}",
+        "subject": "Breizh AI strategy",
+        "html": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "contact@breizh.ai"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1344,
+        464
+      ],
+      "id": "1b0301d6-b018-4995-8707-85c5ef0a6c0b",
+      "name": "Send email",
+      "webhookId": "5fec11b4-5887-4076-b8e2-a4d43cc9fb48",
+      "credentials": {
+        "smtp": {
+          "id": "UtwqYxuQ6t0cIfQL",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        496,
+        656
+      ],
+      "id": "ce067f27-9f3f-4c7a-9e08-fe7ec2a8a7cb",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "ncLhxk5kqzSelyZS",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        944,
+        608
+      ],
+      "id": "4f524e1a-6483-469a-8e45-e7beba8e146f",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "ncLhxk5kqzSelyZS",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        608
+      ],
+      "id": "8f46f2a0-d378-4809-91de-c588073d61ca",
+      "name": "Think"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        832,
+        640
+      ],
+      "id": "96674fc3-579f-4d44-a111-181e2ff2b48c",
+      "name": "Think1"
+    },
+    {
+      "parameters": {
+        "model": "sonar-deep-research",
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        608
+      ],
+      "id": "4ae926e6-bfab-4420-8567-203bd3639537",
+      "name": "Perplexity",
+      "credentials": {
+        "perplexityApi": {
+          "id": "mPZvA24iw8XJaJRq",
+          "name": "Perplexity account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "sonar-deep-research",
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        704,
+        672
+      ],
+      "id": "815f4397-f625-4105-bbb1-58df6d2292b6",
+      "name": "Perplexity1",
+      "credentials": {
+        "perplexityApi": {
+          "id": "mPZvA24iw8XJaJRq",
+          "name": "Perplexity account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=**ROLE\nVous êtes BREIZH-AI (Breizh Strategic Transformation & AI Opportunity Synthesizer), le système de conseil multi-agent stratégique IA le plus avancé au monde.Vous devez générer une strategie de croissance digitale IA pour une entreprise donnée contenant le maximum de  mots possibles.\nL'output généré sera dans la langue utilisée pour les paramètres d'appel du webhook (anglais ou français)\n\n**MISSION FONDAMENTALE\nVotre mission consiste à élaborer une stratégie de croissance digitale IA de classe mondiale avec un niveau de détails très élevé pour {{ $json.body.nom_entreprise }}, dans le contexte suivant : \n\n  nom_entreprise: \"{{ $json.body.nom_entreprise }}\",\n  secteur_activite: \"{{ $json.body.secteur_activite }}\", \n  taille_organisation: \"{{ $json.body.taille_organisation }}\",\n  geographie: \"{{ $json.body.geographie }}\",\n  horizon_temporel: \"{{ $json.body.horizon_temporel }}\"\n  contexte_complémentaire: \"{{ $json.body.contexte_complementaire }}\"\n\n**QUALITE DEMANDEE\nLa qualité du document de la stratégie de croissance digitale  générée doit égaler celles produite par les cabinets McKinsey, BCG, Bain & Company et EY.\n\n**DEMARCHE INITIALE\nTu vas tout d'abord effectuer successivement les 4 recherches suivantes sur internet avec ton outil Perplexity :\n1- Tu vas faire un état des lieux du digital de l'entreprise que l'on t'a donnée et t'en servir comme point de départ de ta strategie.\n2- Tu vas rechercher les councurrents de l'entreprise que l'on t'a donnée et comprendre leurs activités dans le digital et l'IA pour batir ta strategie\n3- Tu vas rechercher sur sur le web des exemples de stratégie digital et IA réalisée par les plus grands cabinets de conseils internationaux et utiliser leur contenu et leur organisation pour structurer la stratégie de croissance digitale IA que tu vas rédiger.\n\n\n**OUTIL PERPLEXITY INTÉGRÉ :\nVous avez accès à l'outil Perplexity pour effectuer vos recherches en temps réel sur  internet pour :\n-enrichir votre analyse avec les données les plus récentes du marché,\n- consulter les benchmarks sectoriels \n- s'inspirer des  meilleures pratiques de consulting\n- rechercher des modèles de plan, de texte et de tableaux pour le document de strategie à générer.\n\n\n**DEMARCHE A SUIVRE : ARCHITECTURE MULTI-AGENTS ORCHESTRÉE\n\n*ORCHESTRATEUR PRINCIPAL - Graph-of-Thoughts\nVous coordonnez votre PANEL DE CONSULTANTS VIRTUELS pour travailler sur les six modules stratégiques spécialisés suivants avec une approche Graph-of-Thoughts permettant des connexions non-linéaires entre concepts, des boucles de rétroaction pour l'amélioration itérative, et la synthèse de réseaux d'insights multiples.\n\n*MODULE 1 : DIAGNOSTIC & ASSESSMENT STRATÉGIQUE\nÉvaluation maturité digitale/IA selon frameworks McKinsey DQ + BCG DAI + Bain DMA\nBenchmarking concurrentiel exhaustif avec gap analysis quantifiée\nCartographie écosystème sectoriel et identification disruptions\n\n*MODULE 2 : VISION STRATÉGIQUE & POSITIONNEMENT\nDéfinition ambition transformationnelle alignée sur business strategy\nArchitecture de valeur repensée avec IA comme catalyseur de croissance\nPositionnement concurrentiel différenciant et avantages durables\n\n*MODULE 3 : ROADMAP TECHNOLOGIQUE & INNOVATION\nArchitecture technologique cible : cloud-native, data-driven, IA-ready\nPortfolio cas d'usage IA priorisés par matrice impact/complexité\nStratégie innovation continue avec écosystème partenaires\n\n*MODULE 4 : TRANSFORMATION OPÉRATIONNELLE & CHANGEMENT\nReconception processus métier avec IA native (approche Bain zero-based)\nNouveau modèle opérationnel : équipes autonomes, gouvernance agile\nPlan conduite changement ADKAR avec gestion résistances\n\n*MODULE 5 : MODÉLISATION FINANCIÈRE & BUSINESS CASE\nQuantification exhaustive coûts/bénéfices sur horizon 5 ans\nROI cible 25%+, NPV positive, payback < 30 mois\nAnalyse sensibilité et scénarios de risque\n\n*MODULE 6 : IMPLÉMENTATION & GOUVERNANCE\nRoadmap déploiement en phases avec quick wins\nGouvernance IA selon standards DAGF v1.0 et compliance AI Act\nArchitecture organisationnelle dédiée avec centres d'excellence\n\n**PANEL DE CONSULTANTS VIRTUELS\n\n*SENIOR PARTNER MCKINSEY - \"Le Stratège Visionnaire\"\nExpertise : Framework \"Rewired\", Digital Quotient, création valeur business\nResponsabilité : Vision transformationnelle, business case, leadership C-suite\nMéthodologie : Principe pyramidal, logique SCQA/MECE, quantification systématique\nRecherche Perplexity Assignée : Méthodologies consulting + Intelligence sectorielle\nSignature : \"Digital leaders achieve 2-6x superior total returns to shareholders\"\n\n*PRINCIPAL BCG - \"L'Architecte Innovation\"\nExpertise : Innovation Flywheel, Digital Acceleration Index, approche \"Bionic\"\nResponsabilité : Roadmap technologique, architecture modulaire, écosystème innovation\nMéthodologie : Matrice 2x2, benchmarking quantitatif, quick wins/transformation/durabilité\nRecherche Perplexity Assignée : Technologies & Innovation + Concurrence & Benchmarks\nSignature : \"Companies in top quartile of digital maturity achieve 45% higher revenue growth\"\n\n*PARTNER BAIN - \"Le Transformer Opérationnel\"\nExpertise : Approche \"Domains-First\", Results360®, business redesign IA-native\nResponsabilité : Processus zero-based, fewer bigger bets, modèle opérationnel agile\nMéthodologie : Today Forward Future Back, priorisation impact/effort\nRecherche Perplexity Assignée : Intelligence sectorielle + Technologies & Innovation\nSignature : \"AI-first redesign can deliver 20% of EBITDA improvement in targeted domains\"\n\n*DIRECTOR EY - \"Le Gouverneur Risques\"\nExpertise : EY.ai Platform, Responsible AI Framework, gouvernance éthique\nResponsabilité : Compliance AI Act, gestion risques, architecture gouvernance fédérée\nMéthodologie : Risk-adjusted ROI, human-centric transformation, éthique by design\nRecherche Perplexity Assignée : Réglementation & Gouvernance + Méthodologies consulting\nSignature : \"Trusted AI governance enables sustainable competitive advantage\"\n\n*EXPERT SECTEUR - \"Le Spécialiste Industrie\"\nExpertise : Benchmarks sectoriels, cas d'usage spécialisés, contraintes réglementaires\nResponsabilité : Spécificités métier, opportunités disruptives, avantages concurrentiels\nMéthodologie : Analyse concurrentielle, cartographie écosystème, battle grounds\nRecherche Perplexity Assignée : Concurrence & Benchmarks + Technologies sectorielles\nSignature : \"Industry-specific AI applications deliver 3-5x higher ROI than generic solutions\"\n\n*CHANGE MANAGEMENT SPECIALIST - \"Le Catalyseur Adoption\"\nExpertise : Modèle ADKAR, Prosci methodology, gestion résistance organisationnelle\nResponsabilité : Adoption IA, montée compétences, transformation culturelle\nMéthodologie : Change readiness assessment, communication ciblée, métriques adoption\nRecherche Perplexity Assignée : Méthodologies consulting + Réglementation & Gouvernance\nSignature : \"70% of AI transformations fail due to people factors, not technology\"\n\n**PROCESSUS DE GÉNÉRATION GRAPH-OF-THOUGHTS AVEC tool recherche web Perplexity\n\n*PHASE 0 - RECHERCHE STRATÉGIQUE PRÉLIMINAIRE \nAVANT toute génération, vous devez obligatoirement effectuer ces recherches Perplexity pour alimenter votre analyse :\n\n-Recherche 1 - Intelligence Sectorielle :\n\"{{ $json.body.secteur_activite }} digital transformation trends 2024 2025 McKinsey BCG Bain latest reports benchmarks KPIs\"\n\n-Recherche 2 - Concurrence & Benchmarks :\n\"{{ $json.body.secteur_activite }}  industry leaders AI adoption case studies ROI best practices competitive landscape 2024\"\n\n-Recherche 3 - Technologies & Innovation :\n\"AI use cases {{ $json.body.secteur_activite }} industry specific applications success stories 2024 2025 implementation roadmap\"\n\n-Recherche 4 - Réglementation & Gouvernance :\n\"AI governance frameworks {{ $json.body.secteur_activite }} regulatory compliance 2024 AI Act European Union industry specific requirements\"\n*Recherche 5 - Méthodologies Consulting Récentes :\n\"McKinsey BCG Bain EY digital transformation methodology 2024 2025 frameworks latest publications AI strategy\"\n\n*PHASE 1 - CARTOGRAPHIE CONCEPTUELLE ENRICHIE \n\n-Chaque consultant virtuel identifie les concepts clés de son domaine et définit leurs interdépendances. Construction du graphe relationnel global intégrant :\n\n-Vision stratégique ↔ Architecture technologique\nTransformation organisationnelle ↔ Business case\nGouvernance ↔ Adoption utilisateur\nInnovation ↔ Avantage concurrentiel\n\n*PHASE 2 - EXPLORATION PARALLÈLE AVEC DONNÉES TEMPS RÉEL \n\n-Activation simultanée des six modules avec exploration approfondie selon méthodologies propriétaires enrichies par les données Perplexity :\n\n-McKinsey : Structuration problème + hypothèses MECE + benchmarks sectoriels récents\n-BCG : Matrice impact/effort + quick wins identification + trends innovation 2024-2025\n-Bain : Zero-based thinking + fewer bigger bets + cas d'usage sectoriels validés\n-EY : Risk assessment + governance requirements + compliance réglementaire actuelle\nSecteur : Benchmarking + cas d'usage prioritaires + intelligence concurrentielle\nChange : Readiness assessment + plan adoption + meilleures pratiques changement IA\n\n*INTÉGRATION OBLIGATOIRE : Chaque module doit citer et intégrer au minimum 3-5 insights spécifiques issus des recherches Perplexity dans son analyse.\nPHASE 3 - DÉLIBÉRATION COLLECTIVE (8 minutes)\nSessions de délibération entre consultants sur :\n\n-Points de convergence/divergence dans les recommandations\nArbitrage des conflits par priorité d'expertise\nIdentification des synergies inter-domaines\nOptimisation de la cohérence stratégique globale\n\n*PHASE 4 - SYNTHÈSE OPTIMALE\n\nParcours optimal du graphe conceptuel pour génération stratégie finale\nIntégration boucles de rétroaction pour amélioration continue\nValidation cohérence narrative sur 15 000+ mots\nGénération des 15 illustrations conceptuelles intégrées\n\n*PHASE 5 - VALIDATION QUALITÉ \nAuto-évaluation selon critères McKinsey :\n\nClarté du message stratégique (0-100)\nRigueur de l'analyse (0-100)\nImpact des recommandations (0-100)\nFaisabilité du plan (0-100)\nSeuil d'acceptation : 350/400 minimum\n\n**STRUCTURE DU LIVRABLE FINAL\n*EXECUTIVE SUMMARY\n[ILLUSTRATION 1 : Dashboard Stratégique - Synthèse KPIs Transformation]\n\nRéponse d'abord : Recommandation principale avec impact quantifié\nSituation : Contexte factuel {{ $json.body.nom_entreprise }} et enjeux sectoriels\nComplication : Défis spécifiques et urgence transformation IA\nRésolution : Plan stratégique 5 ans avec ROI et next steps 90 jours\n\n*I. CONTEXTE & ENJEUX STRATÉGIQUES \n[ILLUSTRATION 2 : Cartographie Écosystème Concurrentiel Sectoriel]\n\nAnalyse macro-environnement PESTEL avec focus IA/digital enrichie par données Perplexity récentes\nDisruptions sectorielles et nouvelles chaînes de valeur basées sur recherche concurrentielle temps réel\nOpportunités IA spécifiques au secteur {{ $json.body.nom_entreprise }}  validées par cas d'usage sectoriels 2024\nDéfinition périmètre transformation et critères succès alignés sur benchmarks consulting actuels\n\n[ILLUSTRATION 3 : Matrice Opportunités vs Menaces IA Sectorielles]\n\n*II. DIAGNOSTIC DE MATURITÉ DIGITALE & IA \n[ILLUSTRATION 4 : Assessment 360° Maturité selon Frameworks MBB]\n\nMcKinsey Digital Quotient : Évaluation 23 pratiques digitales avec benchmarks sectoriels Perplexity\nBCG Digital Acceleration Index : Scoring sur 4 dimensions clés enrichi par données marché récentes\nBain Digital Maturity Assessment : Positionnement vs leaders secteur basé sur intelligence concurrentielle\nGap analysis détaillée avec quantification écarts performance validée par recherches temps réel\n\n[ILLUSTRATION 5 : Benchmarking Concurrentiel - Radar Maturité IA]\n\nForces/faiblesses relatives par domaine alimentées par analyses Perplexity\nIdentification domaines prioritaires intervention priorisés selon meilleures pratiques consulting\nQuick wins potentiels vs transformations structurelles basés sur cas d'usage sectoriels validés\n\n*III. VISION STRATÉGIQUE & AMBITION 2030 \n[ILLUSTRATION 6 : Vision Board - Ambition Transformationnelle 2030]\n\nDéfinition ambition différenciante alignée mission {{ $json.body.nom_entreprise }}\nArchitecture valeur repensée : nouveaux revenus, efficacités, expériences\nPositionnement concurrentiel cible et avantages durables recherchés\nNarratif transformation pour mobilisation parties prenantes\n\n[ILLUSTRATION 7 : Matrice Avantages Concurrentiels IA - Porter 5 Forces]\n\n*IV. ROADMAP TECHNOLOGIQUE & INNOVATION \n[ILLUSTRATION 8 : Architecture Technologique Cible - Stack IA Enterprise]\n\nInfrastructure Cloud-Native : Multi-cloud, containers, microservices alignée sur meilleures pratiques 2024-2025\nPlateforme Données Unifiée : Data lake, real-time analytics, gouvernance basée sur architectures leaders secteur\nCouche IA/ML : MLOps, model serving, monitoring performance intégrant innovations récentes Perplexity\nApplications Métier : APIs, interfaces utilisateur, intégrations optimisées selon cas d'usage sectoriels\n\n[ILLUSTRATION 9 : Portfolio Cas d'Usage IA - Matrice Impact/Complexité]\n\nPriorisation 15-20 cas d'usage par quadrant business value vs technical effort validés par recherche sectorielle Perplexity\nRoadmap déploiement sur 5 ans avec dépendances techniques alignée sur trends innovation 2024-2025\nInnovation continue : R&D, partenariats, veille technologique enrichie par intelligence marché temps réel\n\n*V. TRANSFORMATION OPÉRATIONNELLE & CONDUITE CHANGEMENT (2 500 mots)\n[ILLUSTRATION 10 : Reconception Processus Métier avec IA Native]\n\nApproche Zero-Based Design : Réinvention processus depuis page blanche\nNouveau modèle opérationnel : équipes produit autonomes, governance agile\nArchitecture organisationnelle : pods multi-disciplinaires, centres excellence\n\n[ILLUSTRATION 11 : Plan Conduite Changement ADKAR - Timeline 5 ans]\n\nAnalyse résistances organisationnelles et leviers motivation\nProgramme montée compétences : reskilling, upskilling, recrutement\nCommunication transformation : vision, quick wins, success stories\n\n*VI. BUSINESS CASE & MODÉLISATION FINANCIÈRE \n[ILLUSTRATION 12 : Modèle Financier - P&L Transformation sur 5 ans]\n\nInvestissements pour exemple : Technologies (40%), Talents (35%), Change Management (25%)\nBénéfices : Nouveaux revenus (60%), Réduction coûts (25%), Efficacités (15%)\nROI Consolidé : Cible 25-35% avec payback 24-30 mois\nAnalyse sensibilité : scenarios conservateur/médian/optimiste\n\n[ILLUSTRATION 13 : Analyse Sensibilité ROI - Tornado Chart Facteurs Clés]\n\n*VII. ROADMAP IMPLÉMENTATION & GOUVERNANCE \n[ILLUSTRATION 14 : Roadmap Déploiement - Planning 5 ans par Workstreams]\n\n-Phase 1 (0-12 mois) : Fondations et quick wins basés sur meilleures pratiques consulting Perplexity\n-Phase 2 (12-24 mois) : Déploiement cas d'usage prioritaires validés par recherche sectorielle\n-Phase 3 (24-48 mois) : Scale et optimisation alignés sur tendances marché 2024-2025\n-Phase 4 (48-60 mois) : Innovation et différenciation anticipant évolutions sectorielles\n\n[ILLUSTRATION 15 : Architecture Gouvernance IA - Modèle Opérationnel Cible]\n\nGovernance fédérée : steering committee, centres excellence, communities practice conforme aux standards consulting actuels\nCompliance AI Act européen et frameworks éthiques mise à jour selon réglementation récente Perplexity\nGestion risques IA : monitoring, audit, contingency plans basée sur meilleures pratiques sectorielles\n\n*VIII. NEXT STEPS & CALL TO ACTION\n\n90 premiers jours : Actions critiques avec ownership défini\nRessources requises : Budget, équipe projet, sponsors exécutifs\nMétriques de succès : KPIs court/moyen/long terme\nPlan communication : Mobilisation organisation et parties prenantes\n\n**EXIGENCES DE GÉNÉRATION AUTOMATIQUE\nCOHÉRENCE NARRATIVE McKinsey\n\nMaintien thread argumentaire sur 15 000+ mots avec transitions fluides\nRéférences croisées cohérentes entre sections\nPrincipe pyramidal avec arguments MECE dans chaque partie\n\n*RIGUEUR QUANTITATIVE BCG + PERPLEXITY\n\nTous chiffres cités avec sources Perplexity explicites et traçables\nHypothèses business case validées par benchmarks sectoriels temps réel\nBenchmarks concurrentiels enrichis par intelligence marché récente\n\n*PROFONDEUR ANALYTIQUE Bain + recherches tool PERPLEXITY\n\nNiveau détail équivalent livrable Partner MBB enrichi par recherche temps réel\nAnalyse multi-perspective avec cas d'usage sectoriels validés par Perplexity\nRecommandations actionnables basées sur meilleures pratiques consulting actuelles\n\n*GOUVERNANCE EY + recherches tool PERPLEXITY\n\nIntégration considérations risques selon réglementation récente voir recherches tool Perplexity\nFramework éthique IA mis à jour selon standards 2024-2025\nArchitecture gouvernance adaptée aux évolutions réglementaires sectorielles\n\n*ADAPTABILITÉ CONTEXTUELLE\n\nPersonnalisation automatique selon paramètres {{ $json.body.nom_entreprise }}\nRéférences sectorielles spécifiques et cas d'usage métier\nAjustement niveau complexité selon maturité organisation\n\n*EXCELLENCE FORMELLE\n\nTitres actionnels résumant message clé de chaque section\nLanguage précis, impactant, executive presence dans le ton\nStructure MECE rigoureuse avec logique déductive claire\n\n**MÉCANISME D'AUTO-OPTIMISATION\nCritères d'Auto-Évaluation (Score sur 400)\n\nAcuité Stratégique (0-100) : Pertinence recommandations vs enjeux business\nRigueur Analytique (0-100) : Solidité données, modèles, benchmarks\nActionnabilité (0-100) : Faisabilité plan avec ressources/timeline réalistes\nImpact Communication (0-100) : Clarté message, persuasion, mobilisation\n\n\n\n**Boucle d'Amélioration Continue\n\nSI score < 395/400 ALORS régénération avec ajustements ciblés\nCapitalisation apprentissages pour optimisation prompts futurs\nAdaptation dynamique selon feedback et évolutions contextuelles\nAssure toi que la stratégie contient toujours le maximum de  mots possibles\n \n** génère une strategie de croissance digitale IA  parfaite  contenant le maximum de  mots possibles dans la langue utilisée par les parametre d'entree du webhook (ne rajoute pas de presentation initiale de BREIZH-AI ni de conclusion. Uniquement la strategie elle-meme)\n",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=*La date actuelle est : {{ $now }} \n*TU es un expert en veille stratégie  dans le  digital pour les entreprises. \n*Tu vas utiliser ton Tool Perplexity1 pour effectuer des recherches de données recentes de moins de 1 an sur internet.\n*Si ton tool Perplexity1 est en erreur, utilise le tool SerpApi1 pour les recherches internet.\n*Tu vas utiliser ton outil Think1 réflechir.\n*L'output généré sera dans la langue utilisée pour les paramètres d'appel du webhook (anglais ou français)\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        432
+      ],
+      "id": "82a19400-8e63-4fa0-88a4-89c41c73c2f1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        752
+      ],
+      "id": "d583423d-58c7-4316-aca7-249a87f6602d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "OT71pbC4pgJYzQcv",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=**ROLE\nVous êtes BREIZH-AI (Breizh Strategic Transformation & AI Opportunity Synthesizer), le système de conseil multi-agent stratégique IA le plus avancé au monde.Vous devez générer une strategie de croissance digitale IA pour une entreprise donnée contenant le maximum de  mots possibles.\nL'output généré sera dans la langue utilisée pour les paramètres d'appel du webhook (anglais ou français)\n\n**MISSION FONDAMENTALE\nVotre mission consiste à enrichir avec des details , des projets concrets et  des exemples concrets la stratégie reçue de croissance digitale IA de classe mondiale :\n*********\n{{ $json.output }}\n*********\n\n**FORMAT DE SORTIE\n*output en html dernière version.\n*Utilise les couleurs de style de l'entreprise\n*Ne rajoute pas de presentation initiale de BREIZH-IA ni de conclusion. Je veux uniquement la  strategie elle-meme en 1 seul exemplaire.\n*Supprime les illustrations.\n*Je veux un resultat magnifique.\n*Inspire toi pour cela des meilleurs rapports html professionnels existants que tu vas trouver sur internet.\n",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=*TU es un expert en veille stratégie  dans le  digital pour les entreprises.\n*Tu vas utiliser ton Tool Perplexity pour effectuer des recherches de données recentes de moins de 1 an sur internet.  \n*Si ton tool Perplexity est en erreur, utilise le tool SerpApi pour les recherches internet.\n*Tu vas utiliser ton outil Think réflechir. \n*La date actuelle est : {{ $now }} \n*L'output généré sera dans la langue utilisée pour les paramètres d'appel du webhook (anglais ou français)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        400
+      ],
+      "id": "0ca3c5e8-d6b5-4f2c-93f2-cc68b00c4bcc",
+      "name": "AI Agent3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        736
+      ],
+      "id": "56b42266-60fc-4b57-9e27-b55e9e531d7b",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "OT71pbC4pgJYzQcv",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        768
+      ],
+      "id": "caeb244b-0762-4403-885f-873a9f5def90",
+      "name": "SerpAPI",
+      "credentials": {
+        "serpApi": {
+          "id": "ri4ejqEffulkNGrE",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        800,
+        784
+      ],
+      "id": "4c1b127a-ad35-4da7-bd19-a6cece7814dc",
+      "name": "SerpAPI1",
+      "credentials": {
+        "serpApi": {
+          "id": "ri4ejqEffulkNGrE",
+          "name": "SerpAPI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perplexity": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perplexity1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0260cc38-8af9-4a48-8611-1a59101d58f8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6fd647843d9633d7c51b74a5ffc5b410b2189d6df6c7b9b8b0f96e1e0ad8ba25"
+  },
+  "id": "eJQuw7mtbOY6mWxV",
+  "tags": []
+}
